@@ -60,8 +60,12 @@ export const getTareaById = (id) => {
 
 export const modificarTareasPorId = (id, datos) =>{
   const tareaActual = listaTareas.find(t => t.id == id);
-  // object.Assign copia las propiedades de un objeto a otro.
-  Object.assign(tareaActual, datos);
+
+  if(tareaActual){
+    Object.assign(tareaActual, datos);   // object.Assign copia las propiedades de un objeto a otro.
+  } else {
+    throw new Error("No se encontro la tarea")
+  }
   return tareaActual;
 
 }

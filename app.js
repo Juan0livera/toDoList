@@ -1,24 +1,25 @@
 import express, { json } from 'express';
 import * as listaTareas from './src/models/listaTareas.model.js';
-
-
+// import { validateMiddelware } from './src/middlewares/validate.middleware.js';
+import { tareasSchema } from './src/validations/tarea.schema.js';
+import  { middleWareBodyTareas}   from './src/middlewares/validate.middleware.js';
 const app = express();
 const port = 7500;
 
 app.use(json());
 /*
-2.agregar validates
-3.agregar middelwares de usuario, tareas, validate.
-4.cambiar a nodemon
-5.crear variable de postman
-6.Instalar paquete JWT. npm install jsonwebtoken
-7. instalar dotenv (con npm i)
+
+
+8.agregar validaciones en CreateTareaController del body.
+9.agregar validaciones de usuario del body? mismo codigo?
+10.GENERADOR DE MIDDELWARE.
+
 */
 
 const CreateTareasController = (req, res) => {
     
     // console.log(req);
-
+    // validar los datos del body con un schema joi
     const { body } = req
     const tareaNueva = listaTareas.createTarea(body);
     console.log(tareaNueva);
@@ -76,13 +77,10 @@ const deleteTareaController = (req, res) => {
 }
 
 
-//RUTAS del CRUD
-
-//falta un controller.
-
+//rutas
 app.get("/tareas", getAllTareasController);
 
-app.post( "/tareas", CreateTareasController);
+app.post( "/tareas", middleWareBodyTareas, CreateTareasController);
 
 app.put("/tareas/:id", remplazarTareaController)
 
